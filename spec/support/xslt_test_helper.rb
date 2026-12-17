@@ -4,6 +4,7 @@ module XsltTestHelper
   require_relative '../../app/helpers/slack_helper'
   require 'xslt_functions'
   require 'xslt_transform'
+  require 'logger'
   require 'action_controller'
   require 'pry'
   require 'spec_helper'
