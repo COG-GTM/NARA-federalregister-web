@@ -5,6 +5,9 @@ if Settings.services.fr.web.oidc_url
     SWD.url_builder = URI::HTTP
   end
 
+  OmniAuth.config.allowed_request_methods = [:post, :get]
+  OmniAuth.config.silence_get_warning = true
+
   Rails.application.config.middleware.use OmniAuth::Builder do
     provider :openid_connect, {
       name: :ofr,
