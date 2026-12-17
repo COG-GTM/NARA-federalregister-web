@@ -35,7 +35,7 @@ class CommentMailer < ActionMailer::Base
         user = User.new(:email => 'name@example.com',
                         :name  => 'Jill Smith',
                         :confirmation => '123456789')
-        comment = FactoryGirl.build(:comment, created_at: Time.current)
+        comment = FactoryBot.build(:comment, created_at: Time.current)
 
         CommentMailer.comment_copy(user, comment)
       }
@@ -47,7 +47,7 @@ class CommentMailer < ActionMailer::Base
         user = User.new(:email => 'name@example.com',
                         :name  => 'Jill Smith',
                         :confirmation => '123456789')
-        comment = FactoryGirl.build(:comment, :non_participating_agency, created_at: Time.current)
+        comment = FactoryBot.build(:comment, :non_participating_agency, created_at: Time.current)
 
         CommentMailer.comment_copy(user, comment)
       }
@@ -59,7 +59,7 @@ class CommentMailer < ActionMailer::Base
         user = User.new(:email => 'name@example.com',
                         :name  => 'Jill Smith',
                         :confirmation => '123456789')
-        comment = FactoryGirl.build(:comment, :publicly_posted)
+        comment = FactoryBot.build(:comment, :publicly_posted)
         CommentMailer.comment_posting_notification(user, comment)
       }
     end
