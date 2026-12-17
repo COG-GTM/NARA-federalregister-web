@@ -6,7 +6,7 @@ class HtmlCompilator::Hyperlinks < HtmlCompilator
   end
 
   def compile
-    if File.exists? file_path
+    if File.exist? file_path
       FederalRegisterReferenceParser.hyperlink_with_fr_defaults(File.read(file_path), date: date)
     else
       raise MissingXmlFile, file_path

@@ -54,7 +54,7 @@ class HtmlCompilator
   private
 
   def xml_source
-    if File.exists? document_xml_enhanced_path(xml_type)
+    if File.exist? document_xml_enhanced_path(xml_type)
       File.read(document_xml_enhanced_path(xml_type))
     elsif Settings.app.document_render.from_remote_raw_xml
       response = HTTParty.get(document.full_text_xml_url)
