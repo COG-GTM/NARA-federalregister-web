@@ -5,11 +5,6 @@ if Settings.services.fr.web.oidc_url
     SWD.url_builder = URI::HTTP
   end
 
-  SETUP_PROC = lambda do |env|
-    request = Rack::Request.new(env)
-    env['omniauth.strategy'].options["jwt"] = request.params["jwt"]
-  end
-
   Rails.application.config.middleware.use OmniAuth::Builder do
     provider :openid_connect, {
       name: :ofr,
@@ -25,7 +20,7 @@ if Settings.services.fr.web.oidc_url
         secret: Rails.application.credentials.dig(:services, :fr, :web, :oidc_secret),
         redirect_uri: Settings.services.fr.web.oidc_redirect_url,
       },
-      setup: SETUP_PROC
+      allow_authorize_params: [:jwt]
     }
   end
 end
