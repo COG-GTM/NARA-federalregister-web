@@ -6,7 +6,7 @@ module DocumentLookup
   def find_document
     begin
       if publication_date
-        @document = Document.find(document_number, publication_date: publication_date)
+        @document = Document.find(document_number, publication_date: publication_date.to_fs(:iso))
       else
         @document = Document.find(document_number)
       end
