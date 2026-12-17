@@ -3,7 +3,7 @@ class IssueReprocessor < IssueProcessor
   sidekiq_options :queue => :issue_reprocessor, :retry => 0
 
   def perform(date)
-    ActiveRecord::Base.clear_active_connections!
+    ActiveRecord::Base.connection_handler.clear_active_connections!
     @date = date
 
     compile_all_html

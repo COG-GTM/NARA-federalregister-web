@@ -9,7 +9,7 @@ class PublicInspectionDocumentSubscriptionQueuePopulator
     return unless Settings.app.subscriptions.deliver_pil
     @document_numbers = document_numbers
 
-    ActiveRecord::Base.clear_active_connections!
+    ActiveRecord::Base.connection_handler.clear_active_connections!
 
     enqueue_subscriptions
   end

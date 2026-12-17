@@ -10,7 +10,7 @@ class DocumentSubscriptionQueuePopulator
 
     @date = date
 
-    ActiveRecord::Base.clear_active_connections!
+    ActiveRecord::Base.connection_handler.clear_active_connections!
 
     enqueue_subscriptions
   end
