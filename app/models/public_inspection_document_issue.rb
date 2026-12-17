@@ -5,7 +5,7 @@ class PublicInspectionDocumentIssue < FederalRegister::Facet::PublicInspectionIs
     search(
       conditions: {
         publication_date: {
-          gte: timespan.to_date.to_s(:iso)
+          gte: timespan.to_date.to_fs(:iso)
         }
       }
     ).last
@@ -15,8 +15,8 @@ class PublicInspectionDocumentIssue < FederalRegister::Facet::PublicInspectionIs
     search(
       conditions: {
         publication_date: {
-          gte: date.to_s(:iso),
-          lte: date.to_s(:iso)
+          gte: date.to_fs(:iso),
+          lte: date.to_fs(:iso)
         }
       }
     ).last

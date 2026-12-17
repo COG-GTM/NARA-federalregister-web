@@ -1,7 +1,7 @@
-<% page_title "Home - #{DocumentIssue.current.publication_date.to_s(:formal_no_year)}" %>
+<% page_title "Home - #{DocumentIssue.current.publication_date.to_fs(:formal_no_year)}" %>
 
 <% title do %>
-  <%= DocumentIssue.current.publication_date.to_s(:formal_no_year) %>
+  <%= DocumentIssue.current.publication_date.to_fs(:formal_no_year) %>
 <% end %>
 
 <%= bootstrap_context_wrapper do %>

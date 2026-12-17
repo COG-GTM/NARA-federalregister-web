@@ -112,8 +112,8 @@ class FrIndexPresenter
       {
         conditions: {
           publication_date: {
-            gte: Date.new(year,1,1).to_s(:iso),
-            lte: Date.new(year,12,31).to_s(:iso)
+            gte: Date.new(year,1,1).to_fs(:iso),
+            lte: Date.new(year,12,31).to_fs(:iso)
           }
         },
       }

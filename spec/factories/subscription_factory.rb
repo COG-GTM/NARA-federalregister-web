@@ -1,8 +1,8 @@
-FactoryGirl.define do
+FactoryBot.define do
   factory :subscription do
-    user_id 99999
-    requesting_ip '127.0.0.1'
-    environment 'test'
+    user_id { 99999 }
+    requesting_ip { '127.0.0.1' }
+    environment { 'test' }
   end
 
   factory :document_subscription, parent: :subscription do

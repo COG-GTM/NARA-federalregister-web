@@ -26,7 +26,7 @@
     <% if presenter.date_last_issue_published %>
       <p>
         This online index is current as of
-        <strong><%= presenter.date_last_issue_published.to_s(:month_day_year) %></strong>.
+        <strong><%= presenter.date_last_issue_published.to_fs(:month_day_year) %></strong>.
       </p>
     <% end %>
 

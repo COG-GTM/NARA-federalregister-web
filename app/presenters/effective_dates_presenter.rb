@@ -29,8 +29,8 @@ class EffectiveDatesPresenter
     FederalRegister::Facet::Document::Daily.search(
       conditions: {
         publication_date: {
-          gte: start_date.beginning_of_month.to_s(:iso),
-          lte: (start_date.beginning_of_month + 2.weeks).to_s(:iso)
+          gte: start_date.beginning_of_month.to_fs(:iso),
+          lte: (start_date.beginning_of_month + 2.weeks).to_fs(:iso)
         }
       }
     ).
@@ -55,7 +55,7 @@ class EffectiveDatesPresenter
     end
 
     def to_s
-      Date.parse(publication_date).to_s(:month_day)
+      Date.parse(publication_date).to_fs(:month_day)
     end
 
     def day_delay_intervals
@@ -85,7 +85,7 @@ class EffectiveDatesPresenter
       end
 
       def to_s
-        date.to_s(:month_day)
+        date.to_fs(:month_day)
       end
 
       def tooltip_text

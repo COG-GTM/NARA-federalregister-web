@@ -1,6 +1,6 @@
 <div class="section three_col_list">
-<% documents.group_by{|d| d.publication_date.to_s(:year_month)}.sort_by{|date,documents| date}.reverse.each do |unused, documents| %>
-    <h3><%= documents.first.publication_date.to_s(:month_year) %></h3>
+<% documents.group_by{|d| d.publication_date.to_fs(:year_month)}.sort_by{|date,documents| date}.reverse.each do |unused, documents| %>
+    <h3><%= documents.first.publication_date.to_fs(:month_year) %></h3>
     <div class="grouped_by_date">
     <% documents.group_by{|d| d.publication_date}.sort_by{|date, documents| date}.reverse.each do |pub_date, documents| %>  
       <div class="date"><%= link_to pub_date.to_formatted_s(:day_date), document_issue_path(documents.first) %></div>

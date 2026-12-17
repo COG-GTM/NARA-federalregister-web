@@ -25,7 +25,7 @@ class HtmlCompilator::DocumentFullText < HtmlCompilator
     {
       'first_page' => (document.start_page.to_s),
       'document_number' => document.document_number,
-      'publication_date' => document.publication_date.to_s(:iso),
+      'publication_date' => document.publication_date.to_fs(:iso),
       # create a string that is parsable later "identifier,url identifier,url"
       'images' => document.images.map{|image| "#{image.identifier},#{default_image_url(image)}"}.join(' ') || ''
     }

@@ -3,7 +3,7 @@
 <table class="public-inspection">
   <tr>
     <td class="info">
-      <span class="left">subscription results for <%= @presenter.date.to_s(:formal) %></span>
+      <span class="left">subscription results for <%= @presenter.date.to_fs(:formal) %></span>
       <span class="right"><%= pluralize @total_document_count, "matching public inspection document" %></span>
     </td>
   </tr>

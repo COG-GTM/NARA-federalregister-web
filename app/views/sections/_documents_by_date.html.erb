@@ -17,7 +17,7 @@
           <li role="tab" class="<%= 'active' if index == 0 %>" aria-label="<%= aria_label %>" aria-selected="<%= index == 0 %>">
             <%= link_to '#', class: "toggle-all",
               'data-toggle' => {
-                toggleTarget: "#documents-published-on-#{date.to_s(:iso)}",
+                toggleTarget: "#documents-published-on-#{date.to_fs(:iso)}",
                 textTarget: ".link-text",
                 toggleAllTarget: ".document-date-wrapper",
                 toggleAllTargeters: '.fr-list.day-nav li'
@@ -43,7 +43,7 @@
         <% index = 0 %>
         <% documents_by_date.each do |date, documents| %>
           <div class="document-date-wrapper <%= index == 0 ? 'active' : '' %>"
-            id="documents-published-on-<%= date.to_s(:iso) %>">
+            id="documents-published-on-<%= date.to_fs(:iso) %>">
             <% documents.in_groups_of(2, false).each do |documents|%>
               <div class="row">
                 <% documents.each do |document| %>

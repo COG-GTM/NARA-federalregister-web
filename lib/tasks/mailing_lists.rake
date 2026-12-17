@@ -74,7 +74,7 @@ namespace :mailing_lists do
         where(id: mailing_list_ids).
         joins(:subscriptions).
         group(:mailing_list_id).
-        having("max(last_delivered_at) IS NULL OR max(last_delivered_at) < '#{Date.current.beginning_of_year.to_s(:iso)}'").
+        having("max(last_delivered_at) IS NULL OR max(last_delivered_at) < '#{Date.current.beginning_of_year.to_fs(:iso)}'").
         to_a.
         each{|x| x.update!(deleted_at: current_time) }
     end

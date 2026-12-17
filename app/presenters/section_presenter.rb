@@ -66,7 +66,7 @@ class SectionPresenter
     end
 
     def documents_for_date(date)
-      documents_by_date[date.to_s(:year_month)]
+      documents_by_date[date.to_fs(:year_month)]
     end
   end
 
@@ -78,13 +78,13 @@ class SectionPresenter
         order: 'newest',
         conditions: {
           publication_date: {
-            is: date.to_s(:year_month)
+            is: date.to_fs(:year_month)
           }
         }
       )
       if search.results.present?
         dates << date
-        section.documents_by_date[date.to_s(:year_month)] = search.
+        section.documents_by_date[date.to_fs(:year_month)] = search.
           results.
           map do |result|
             DocumentDecorator.decorate(result)

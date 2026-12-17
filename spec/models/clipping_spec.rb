@@ -28,16 +28,16 @@
 
   #describe '.with_preloaded_documents' do
     #it 'fetches multiple articles at once' do
-      #clipping_1 = FactoryGirl.create(:clipping)
-      #clipping_2 = FactoryGirl.create(:clipping)
+      #clipping_1 = FactoryBot.create(:clipping)
+      #clipping_2 = FactoryBot.create(:clipping)
       #FederalRegister::Document.should_receive(:find_all).with([clipping_1.document_number, clipping_2.document_number]).and_return([])
       #clippings = Clipping.with_preloaded_documents
       #clippings.should have(2).items
     #end
 
     #it 'is chainable' do
-      #clipping_1 = FactoryGirl.create(:clipping, :document_number => "XXXX-1200")
-      #clipping_2 = FactoryGirl.create(:clipping, :document_number => "2011-1234")
+      #clipping_1 = FactoryBot.create(:clipping, :document_number => "XXXX-1200")
+      #clipping_2 = FactoryBot.create(:clipping, :document_number => "2011-1234")
       #FederalRegister::Document.should_receive(:find_all).with([clipping_1.document_number]).and_return([])
       #clippings = Clipping.where("document_number like 'XXXX-%'").with_preloaded_documents
       #clippings.should have(1).item
@@ -46,8 +46,8 @@
 
   #describe "#all_preloaded_from_cookie" do
     #it "returns clippings with articles" do
-      ## clipping_1 = FactoryGirl.create(:clipping, :document_number => "2011-1234")
-      ## clipping_2 = FactoryGirl.create(:clipping, :document_number => "2011-9876")
+      ## clipping_1 = FactoryBot.create(:clipping, :document_number => "2011-1234")
+      ## clipping_2 = FactoryBot.create(:clipping, :document_number => "2011-9876")
 
       #@clippings = Clipping.all_preloaded_from_cookie({"2011-1234" => [0], "2011-9876" => [0]})
       #@clippings.size.should eql(2)

@@ -67,7 +67,7 @@ describe UserDataPersistor do
 
   describe "Subscriptions" do
     it "associates a subscription with the current user" do
-      subscription = FactoryGirl.create(
+      subscription = FactoryBot.create(
         :subscription,
         token:        "abcd1234",
         user_id:      nil

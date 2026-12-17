@@ -1,6 +1,6 @@
 <%= @mailing_list_title %>
 
-subscription results for <%= @presenter.date.to_s(:formal) %>
+subscription results for <%= @presenter.date.to_fs(:formal) %>
 <%= pluralize @total_document_count, "matching public inspection document" %>
 
 ----------------------------------------------------

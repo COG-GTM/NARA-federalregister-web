@@ -3,7 +3,7 @@
 <table class="documents">
   <tr>
     <td class="info">
-      <span class="left">subscription results for <%= @presenter.date.to_s(:formal) %></span>
+      <span class="left">subscription results for <%= @presenter.date.to_fs(:formal) %></span>
       <span class="right"><%= pluralize @presenter.filter_to_documents.count, "matching document" %></span>
     </td>
   </tr>

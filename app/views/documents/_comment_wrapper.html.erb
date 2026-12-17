@@ -1,7 +1,7 @@
 <div class="comment_wrapper">
   <% due_date = document.comments_close_on %>
-  <% due_time = due_date ? Time.new(due_date.year, due_date.month, due_date.day,23,59).to_s(:datetime_with_abbv_zone) : nil %>
-  <div class="comment_form_wrapper" data-comment-close-per-regs-dot-gov="<%= document.comment_close_dates_per_regulations_dot_gov.first&.to_s(:default) if !multi_agency_comment_submission %>">
+  <% due_time = due_date ? Time.new(due_date.year, due_date.month, due_date.day,23,59).to_fs(:datetime_with_abbv_zone) : nil %>
+  <div class="comment_form_wrapper" data-comment-close-per-regs-dot-gov="<%= document.comment_close_dates_per_regulations_dot_gov.first&.to_fs(:default) if !multi_agency_comment_submission %>">
     <div class="instructions">
       <p>
         Thank you for taking the time to create a comment. Your input is important.

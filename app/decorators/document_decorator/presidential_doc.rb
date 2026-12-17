@@ -63,12 +63,12 @@ module DocumentDecorator::PresidentialDoc
       "Not received for publication"
     else
       h.link_to_if document_number,
-        publication_date&.to_s(:month_day_year),
+        publication_date&.to_fs(:month_day_year),
         h.document_issue_path(self)
     end
   end
 
   def signing_date
-    object.signing_date&.to_s(:month_day_year)
+    object.signing_date&.to_fs(:month_day_year)
   end
 end
