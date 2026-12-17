@@ -1,6 +1,6 @@
 <%= @presenter.mailing_list_title %>
 
-subscription results for <%= @presenter.date.to_s(:formal) %>
+subscription results for <%= @presenter.date.to_fs(:formal) %>
 <%= pluralize @presenter.filter_to_documents.count, "matching document" %>.
 
 ----------------------------------------------------

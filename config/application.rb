@@ -22,10 +22,10 @@ module MyFr2
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
 
-    %w[lib lib/concerns].each do |path|
-      config.autoload_paths << Rails.root.join(path)
-      config.eager_load_paths << Rails.root.join(path)
-    end
+    # boot-time code under lib (middleware, sidekiq, core extensions) is required explicitly
+    config.autoload_lib(ignore: %w[base_extensions ofr/rack sidekiq tasks])
+    config.autoload_paths << Rails.root.join("lib/concerns")
+    config.eager_load_paths << Rails.root.join("lib/concerns")
 
     # Set Time.zone default to the specified zone and make Active Record auto-convert to this zone.
     # Run "rake -D time" for a list of tasks for finding time zone names. Default is UTC.

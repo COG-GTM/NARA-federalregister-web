@@ -225,9 +225,9 @@ class SuggestionService
           type: 'cfr_reference',
         )
       when "IssueSuggestion"
-        path = "/documents/#{fr_search_suggestion.date.to_s(:ymd)}"
+        path = "/documents/#{fr_search_suggestion.date.to_fs(:ymd)}"
         results << FrSearchSuggestion.new(
-          citation: fr_search_suggestion.date.to_s(:default), 
+          citation: fr_search_suggestion.date.to_fs(:default), 
           fr_icon_class: "book-alt-2",
           highlight: "Document Issue",
           page_range: nil,
@@ -237,9 +237,9 @@ class SuggestionService
           type: 'cfr_reference',
         )
 
-        path = "/documents/#{fr_search_suggestion.date.to_s(:ymd)}"
+        path = "/documents/#{fr_search_suggestion.date.to_fs(:ymd)}"
         results << FrSearchSuggestion.new(
-          citation: fr_search_suggestion.date.to_s(:default), 
+          citation: fr_search_suggestion.date.to_fs(:default), 
           fr_icon_class: "clipboards",
           highlight: "Public Inspection Issue",
           page_range: nil,

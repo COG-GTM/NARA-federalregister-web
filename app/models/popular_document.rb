@@ -5,7 +5,7 @@ class PopularDocument
   def self.popular(options={})
     cutoff_date = Date.current - DOCUMENT_CUTOFF
     comment_counts_by_document_number = Comment.
-      where("created_at > '#{cutoff_date.to_s(:iso)}'").
+      where("created_at > '#{cutoff_date.to_fs(:iso)}'").
       group(:document_number).
       count
     document_numbers = comment_counts_by_document_number.

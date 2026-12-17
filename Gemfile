@@ -1,7 +1,7 @@
 source 'https://rubygems.org'
 
 # basic rails stack
-gem 'rails', '~> 6.1.7'
+gem 'rails', '~> 8.0.5', '>= 8.0.5.2'
 gem 'rake'
 gem 'rack'
 gem 'mysql2', '0.5.6'
@@ -113,9 +113,6 @@ gem 'memoist'
 # xslt parsing
 gem 'nokogiri'
 
-# Allow creation of some non-digested assets
-gem "non-digest-assets"
-
 # Single sign on
 gem 'omniauth_openid_connect', '~> 0.8.2'
 
@@ -149,8 +146,7 @@ gem 'request_store-sidekiq', '~> 0.1'
 gem 'rexml'
 
 # sass integration
-gem 'sass-rails', '~> 5.1'
-gem "sass"
+gem 'sassc-rails', '~> 2.1'
 
 # add safer handling for target="_blank"
 gem 'safe_target_blank'
@@ -183,7 +179,7 @@ gem 'sitemap_generator'
 gem 'zendesk_api'
 
 group :development do
-  gem 'web-console', '~> 2.0'
+  gem 'web-console', '~> 4.2'
   gem "spring"
   gem 'spring-commands-rspec'
 end
@@ -196,7 +192,7 @@ group :development, :test do
   gem 'database_cleaner'
   gem 'email_spec'
 
-  gem "factory_girl_rails", "~> 4.0"
+  gem "factory_bot_rails", "~> 6.4"
   gem 'webmock'
 
   #auto test runner
@@ -208,7 +204,7 @@ group :development, :test do
   gem 'pry'
   gem 'pry-remote'
 
-  gem 'rspec-rails', '~> 3.2'
+  gem 'rspec-rails', '~> 7.1'
   gem 'rspec-html-matchers'#, '~> 0.5.0'
 
   # parallel rspec

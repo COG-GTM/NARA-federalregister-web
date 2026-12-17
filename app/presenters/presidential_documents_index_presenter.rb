@@ -38,7 +38,7 @@ class PresidentialDocumentsIndexPresenter
   def most_recent_year(president, doc_type)
     most_recent_year = 'placeholder'
     president.year_ranges.keys.each do |year|
-      signing_date = {gte: Date.new(year,1,1).to_s(:iso), lte: Date.new(year,12,31).to_s(:iso)}
+      signing_date = {gte: Date.new(year,1,1).to_fs(:iso), lte: Date.new(year,12,31).to_fs(:iso)}
 
       standard_doc_types = ['executive_order', 'proclamation']
       presidential_document_types = if standard_doc_types.include? doc_type
@@ -72,7 +72,7 @@ class PresidentialDocumentsIndexPresenter
     counts_by_type = {}
     PresidentialDocumentsIndexPresenter::DOCUMENT_TYPES.each{|t| counts_by_type[t] = {}}
 
-    President.all.reverse.each do |president|
+    President.all.to_a.reverse.each do |president|
       facets = PresidentialDocumentsFacet.search(
         QueryConditions::PresidentialDocumentConditions.all_presidential_documents_for(
           president, []

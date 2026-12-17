@@ -26,7 +26,7 @@
               <%= link_to document.title, document.html_url, class: "fr-link" %>
 
               <div class="fr-doc-date">
-                <%= document.publication_date.to_s(:formal_wo_ordinal) %>
+                <%= document.publication_date.to_fs(:formal_wo_ordinal) %>
               </div>
             </li>
           <% end %>

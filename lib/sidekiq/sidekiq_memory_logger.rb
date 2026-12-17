@@ -1,3 +1,6 @@
+require_relative "../concerns/process_concerns"
+require_relative "../concerns/memory_concerns"
+
 module Sidekiq
   class SidekiqMemoryLogger
     include ProcessConcerns

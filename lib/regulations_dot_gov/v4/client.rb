@@ -72,7 +72,7 @@ class RegulationsDotGov::V4::Client
 
   def find_documents_updated_within(days, document_type_identifier)
     date = (Date.current - days.days)
-    time = Time.zone.local(date.year,date.month,date.day).to_s(:db)
+    time = Time.zone.local(date.year,date.month,date.day).to_fs(:db)
     response = connection.get(
       'documents',
       'filter[lastModifiedDate][ge]' => time, #NOTE: Reg.gov calls this parameter 'lastModifiedDate', but it only accepts timestamps.

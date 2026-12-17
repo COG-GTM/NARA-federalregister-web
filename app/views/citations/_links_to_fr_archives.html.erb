@@ -20,7 +20,7 @@
       digitalized and are available online in PDF format.
       <% if @fr_archives_citation.publication_date %>
         We found the following published on
-        <%= @fr_archives_citation.publication_date.to_s(:month_day_year) %>.
+        <%= @fr_archives_citation.publication_date.to_fs(:month_day_year) %>.
       <% end %>
     </p>
 

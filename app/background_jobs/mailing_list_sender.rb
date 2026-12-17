@@ -16,7 +16,7 @@ class MailingListSender
     @date            = date
     @options         = options
 
-    ActiveRecord::Base.clear_active_connections!
+    ActiveRecord::Base.connection_handler.clear_active_connections!
 
     retry_count = 0
     begin

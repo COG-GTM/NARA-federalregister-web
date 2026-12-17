@@ -11,7 +11,7 @@ class FederalRegisterStats
   ]
   def self.populate_daily_redis_stats_to_disk(date=Date.current - 1.day)
     STATISTIC_TYPES.each do |statistic_type|
-      key   = "#{statistic_type}:#{date.to_s(:iso)}"
+      key   = "#{statistic_type}:#{date.to_fs(:iso)}"
       if Settings.feature_flags.store_commenting_metadata_without_ip
         count = $redis.get(key)
       else
@@ -28,7 +28,7 @@ class FederalRegisterStats
   def self.populate_redis_from_database
     STATISTIC_TYPES.each do |statistic_type|
       Statistic.find_each do |statistic|
-        key = "#{statistic_type}:#{statistic.date.to_s(:iso)}"
+        key = "#{statistic_type}:#{statistic.date.to_fs(:iso)}"
         $redis.set(key, statistic.count)
       end
     end
@@ -82,7 +82,7 @@ class FederalRegisterStats
     query = Subscription.where("unsubscribed_at IS NULL")
 
     if start_date
-      query.where("created_at >= ? && created_at <= ?",start_date.to_s(:db), end_date.to_s(:db)).count
+      query.where("created_at >= ? && created_at <= ?",start_date.to_fs(:db), end_date.to_fs(:db)).count
     else
       query.count
     end
@@ -90,13 +90,13 @@ class FederalRegisterStats
 
   def comments_submitted
     (beginning_of_month..end_of_month).to_a.sum do |date|
-      $redis.get("comment_post_success:#{date.to_s(:iso)}").to_i
+      $redis.get("comment_post_success:#{date.to_fs(:iso)}").to_i
     end
   end
 
   def comment_forms_opened
     (beginning_of_month..end_of_month).to_a.sum do |date|
-      $redis.get("comment_opened:#{date.to_s(:iso)}").to_i
+      $redis.get("comment_opened:#{date.to_fs(:iso)}").to_i
     end
   end
 

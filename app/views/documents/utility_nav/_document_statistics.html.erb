@@ -25,7 +25,7 @@
       <dd>
         <%= number_with_delimiter(document.page_views[:count]) %>
         as of
-        <%= document.page_views[:last_updated].in_time_zone.to_s(:datetime_with_abbv_zone) %>
+        <%= document.page_views[:last_updated].in_time_zone.to_fs(:datetime_with_abbv_zone) %>
       </dd>
     </dl>
   <% end %>

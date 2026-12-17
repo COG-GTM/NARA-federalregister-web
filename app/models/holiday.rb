@@ -7,7 +7,7 @@ class Holiday
   end
 
   def self.find_by_date(date)
-    date = date.is_a?(String) ? date : date.to_s(:iso)
+    date = date.is_a?(String) ? date : date.to_fs(:iso)
 
     all.
       select{|d,n| d == date}.

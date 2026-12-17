@@ -5,7 +5,7 @@ require "rails/application"
 require File.expand_path("../../config/environment", __FILE__)
 
 require 'rspec/rails'
-require 'factory_girl_rails'
+require 'factory_bot_rails'
 
 #require 'capybara-screenshot/rspec'
 
@@ -23,7 +23,7 @@ RSpec.configure do |config|
   config.use_instantiated_fixtures  = false
   config.example_status_persistence_file_path = "spec/rspec_example_status_persistence_file.txt"
 
-  config.include FactoryGirl::Syntax::Methods
+  config.include FactoryBot::Syntax::Methods
 
   config.include Features::SessionHelpers, type: :feature
   config.include Features::ClippingHelpers, type: :feature

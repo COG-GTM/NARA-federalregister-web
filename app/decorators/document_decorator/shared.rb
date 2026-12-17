@@ -18,7 +18,7 @@ module DocumentDecorator::Shared
 
   # Tuesday, December 17, 2013
   def formal_publication_date
-    publication_date.to_s(:formal_wo_ordinal)
+    publication_date.to_fs(:formal_wo_ordinal)
   end
 
   def shortened_abstract(length=500)

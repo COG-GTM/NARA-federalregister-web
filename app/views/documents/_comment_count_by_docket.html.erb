@@ -42,7 +42,7 @@
             <td>
               <% if doc.updated_at %>
                 <%= tooltip_icon "info-circle",
-                  "data-title" => "Last synced with regulations.gov at #{doc.updated_at.to_s(:datetime)}",
+                  "data-title" => "Last synced with regulations.gov at #{doc.updated_at.to_fs(:datetime)}",
                   "data-placement" => "left" %>
               <% end %>
             </td>

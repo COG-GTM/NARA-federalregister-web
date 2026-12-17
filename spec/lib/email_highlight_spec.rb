@@ -26,7 +26,7 @@ describe EmailHighlight do
   end
 
   describe ".find" do
-    let(:awesome_highlight) { FactoryGirl.build(:email_highlight, :name => "awesome_feature") }
+    let(:awesome_highlight) { FactoryBot.build(:email_highlight, :name => "awesome_feature") }
 
     before(:each) do
       allow(EmailHighlight).to receive(:highlights).and_return( [awesome_highlight] )
@@ -56,7 +56,7 @@ describe EmailHighlight do
   end
 
   describe ".selected_highlight" do
-    let(:awesome_highlight) { FactoryGirl.build(:email_highlight, :name => "awesome_feature") }
+    let(:awesome_highlight) { FactoryBot.build(:email_highlight, :name => "awesome_feature") }
 
     before(:each) do
       allow(EmailHighlight).to receive(:highlights).and_return( [awesome_highlight] )
@@ -85,9 +85,9 @@ describe EmailHighlight do
   end
 
   describe ".calculate_weight_hash" do
-    let(:awesome_highlight) { FactoryGirl.build(:email_highlight, :name => "awesome_feature", :priority => 2) }
-    let(:so_so_highlight) { FactoryGirl.build(:email_highlight, :name => "so_so_feature") }
-    let(:old_highlight) { FactoryGirl.build(:email_highlight, :name => "old_feature", :in_rotation => false) }
+    let(:awesome_highlight) { FactoryBot.build(:email_highlight, :name => "awesome_feature", :priority => 2) }
+    let(:so_so_highlight) { FactoryBot.build(:email_highlight, :name => "so_so_feature") }
+    let(:old_highlight) { FactoryBot.build(:email_highlight, :name => "old_feature", :in_rotation => false) }
 
     before(:each) do
       allow(EmailHighlight).to receive(:rotatable_highlights).and_return( [awesome_highlight, so_so_highlight] )
@@ -103,9 +103,9 @@ describe EmailHighlight do
   end
 
   describe ".pick" do
-    let(:awesome_highlight) { FactoryGirl.build(:email_highlight, :name => "awesome_feature") }
-    let(:so_so_highlight) { FactoryGirl.build(:email_highlight, :name => "so_so_feature") }
-    let(:old_highlight) { FactoryGirl.build(:email_highlight, :name => "old_feature") }
+    let(:awesome_highlight) { FactoryBot.build(:email_highlight, :name => "awesome_feature") }
+    let(:so_so_highlight) { FactoryBot.build(:email_highlight, :name => "so_so_feature") }
+    let(:old_highlight) { FactoryBot.build(:email_highlight, :name => "old_feature") }
 
     before(:each) do
       allow(EmailHighlight).to receive(:rotatable_highlights).and_return( [awesome_highlight, so_so_highlight, old_highlight] )
@@ -137,9 +137,9 @@ describe EmailHighlight do
   end
 
   describe ".highlights_with_selected" do
-    let(:awesome_highlight) { FactoryGirl.build(:email_highlight, :name => "awesome_feature") }
-    let(:so_so_highlight) { FactoryGirl.build(:email_highlight, :name => "so_so_feature") }
-    let(:old_highlight) { FactoryGirl.build(:email_highlight, :name => "old_feature") }
+    let(:awesome_highlight) { FactoryBot.build(:email_highlight, :name => "awesome_feature") }
+    let(:so_so_highlight) { FactoryBot.build(:email_highlight, :name => "so_so_feature") }
+    let(:old_highlight) { FactoryBot.build(:email_highlight, :name => "old_feature") }
 
     before(:each) do
       allow(EmailHighlight).to receive(:highlights).and_return( [awesome_highlight, so_so_highlight, old_highlight] )

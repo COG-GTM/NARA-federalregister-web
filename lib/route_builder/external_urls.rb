@@ -27,19 +27,19 @@ module RouteBuilder::ExternalUrls
   #
 
   def govinfo_document_issue_pdf_url(date)
-    "https://www.govinfo.gov/content/pkg/FR-#{date.to_s(:iso)}/pdf/FR-#{date.to_s(:iso)}.pdf"
+    "https://www.govinfo.gov/content/pkg/FR-#{date.to_fs(:iso)}/pdf/FR-#{date.to_fs(:iso)}.pdf"
   end
 
   def govinfo_document_pdf_url(document)
-    "https://www.govinfo.gov/content/pkg/FR-#{document.publication_date.to_s(:iso)}/pdf/#{document.document_number}.pdf"
+    "https://www.govinfo.gov/content/pkg/FR-#{document.publication_date.to_fs(:iso)}/pdf/#{document.document_number}.pdf"
   end
 
   def govinfo_document_mods_url(document)
-    "https://www.govinfo.gov/metadata/granule/FR-#{document.publication_date.to_s(:iso)}/#{document.document_number}/mods.xml"
+    "https://www.govinfo.gov/metadata/granule/FR-#{document.publication_date.to_fs(:iso)}/#{document.document_number}/mods.xml"
   end
 
   def govinfo_document_html_url(document)
-    "https://www.govinfo.gov/content/pkg/FR-#{document.publication_date.to_s(:iso)}/html/#{document.document_number}.htm"
+    "https://www.govinfo.gov/content/pkg/FR-#{document.publication_date.to_fs(:iso)}/html/#{document.document_number}.htm"
   end
 
   def govinfo_fr_document_link_service_url(document, type)

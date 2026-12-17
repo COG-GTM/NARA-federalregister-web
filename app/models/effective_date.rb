@@ -1,7 +1,7 @@
 class EffectiveDate
 
   def self.find_by_start_date_and_end_date(start_date, end_date)
-    response = HTTParty.get(url, query: {start_date: start_date.to_s(:iso), end_date: end_date.to_s(:iso)})
+    response = HTTParty.get(url, query: {start_date: start_date.to_fs(:iso), end_date: end_date.to_fs(:iso)})
     response.parsed_response if response.code == 200
   end
 

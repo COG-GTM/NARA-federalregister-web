@@ -13,11 +13,11 @@ class QueryConditions
 
   def self.iso(date)
     if date.is_a?(Date)
-      date.to_s(:iso)
+      date.to_fs(:iso)
     elsif date =~ /(\d{4})-(\d{2})-(\d{2})/
       date
     else
-      Date.parse(date).to_s(:iso)
+      Date.parse(date).to_fs(:iso)
     end
   end
 end

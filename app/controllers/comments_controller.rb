@@ -75,9 +75,9 @@ class CommentsController < ApplicationController
 
   def track_stat(key, ipaddress)
     if Settings.feature_flags.store_commenting_metadata_without_ip
-      $redis.incr("#{key}:#{Date.current.to_s(:iso)}")
+      $redis.incr("#{key}:#{Date.current.to_fs(:iso)}")
     else
-      $redis.zincrby "#{key}:#{Date.current.to_s(:iso)}", 1, ipaddress
+      $redis.zincrby "#{key}:#{Date.current.to_fs(:iso)}", 1, ipaddress
     end
   end
 end

@@ -106,7 +106,7 @@ class SearchPresenter::Suggestions
           The 1936-1994 official print volumes of the Federal Register have been
           digitalized and are available online in PDF format. We found the
           following matching items published on
-          #{citation.publication_date.to_s(:month_day_year)}:
+          #{citation.publication_date.to_fs(:month_day_year)}:
         </p>
       TEXT
 

@@ -1,5 +1,5 @@
-FactoryGirl.define do
+FactoryBot.define do
   factory :user do
-    email "test_user@example.com"
+    email { "test_user@example.com" }
   end
 end

@@ -17,7 +17,7 @@ describe EmailNotification do
   end
 
   describe ".find" do
-    let(:awesome_notification) { FactoryGirl.build(:email_notification, :name => "awesome_notification") }
+    let(:awesome_notification) { FactoryBot.build(:email_notification, :name => "awesome_notification") }
 
     before(:each) do
       allow(EmailNotification).to receive(:notifications).and_return( [awesome_notification] )

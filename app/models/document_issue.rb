@@ -6,7 +6,7 @@ class DocumentIssue < FederalRegister::Facet::Document::Daily
     search(
       conditions: {
         publication_date: {
-          gte: timespan.to_date.to_s(:iso)
+          gte: timespan.to_date.to_fs(:iso)
         }
       }
     ).results.last

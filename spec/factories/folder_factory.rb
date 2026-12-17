@@ -1,4 +1,4 @@
-FactoryGirl.define do
+FactoryBot.define do
   factory :folder do
     user { User.first || build(:user) }
     sequence(:name) {|n| "Test folder #{n}"}

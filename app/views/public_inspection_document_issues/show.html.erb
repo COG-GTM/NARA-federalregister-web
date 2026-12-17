@@ -53,7 +53,7 @@
             data-document-type-js="public-inspection">
         <%= public_inspection_calendar_esi_for(
           @presenter.date,
-          current_date: @presenter.date.to_s(:iso)
+          current_date: @presenter.date.to_fs(:iso)
         ) %>
       </div>
     </div>

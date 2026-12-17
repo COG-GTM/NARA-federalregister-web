@@ -24,7 +24,7 @@ class MailingList < ApplicationRecord
   }
 
   before_create :persist_title
-  serialize :parameters, JSON
+  serialize :parameters, coder: JSON
 
   def title
     self['title'] || model.search_metadata(conditions: parameters).description.truncate(1000, separator: /\s/)

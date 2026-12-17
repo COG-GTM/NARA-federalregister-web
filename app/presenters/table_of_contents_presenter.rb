@@ -27,7 +27,7 @@ class TableOfContentsPresenter
 
 
   def url
-    "#{Settings.services.fr.api_core.internal_base_url}/issues/#{date.to_s(:iso)}.json"
+    "#{Settings.services.fr.api_core.internal_base_url}/issues/#{date.to_fs(:iso)}.json"
   end
 
   def document_partial
