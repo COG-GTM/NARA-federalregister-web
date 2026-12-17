@@ -42,8 +42,8 @@ describe "XSLT::FullText::Tables" do
                 <tbody>
                   <tr>
                     <td class="left border-bottom-single border-right-single">Section 610 Review of the Tier 3 Motor Vehicle Emission and Fuel Standards</td>
-                    <td class="left border-bottom-single border-right-single">2060AV90</td>
-                    <td class="left border-bottom-single border-right-single">EPAHQOAR20110135</td>
+                    <td class="left border-bottom-single border-right-single">2060&ndash;AV90</td>
+                    <td class="left border-bottom-single border-right-single">EPA&ndash;HQ&ndash;OAR&ndash;2011&ndash;0135</td>
                     <td class="left border-bottom-single">Ongoing.</td>
                   </tr>
                 </tbody>
