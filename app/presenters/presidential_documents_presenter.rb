@@ -103,7 +103,7 @@ class PresidentialDocumentsPresenter
 
   def presidents
     if presidential_document_type.include_pre_1993_presidents
-      President.all.reverse
+      President.all.to_a.reverse
     else
       President.all.select{|x| x.starts_on.year >= 1993}.reverse
     end

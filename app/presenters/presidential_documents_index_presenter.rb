@@ -72,7 +72,7 @@ class PresidentialDocumentsIndexPresenter
     counts_by_type = {}
     PresidentialDocumentsIndexPresenter::DOCUMENT_TYPES.each{|t| counts_by_type[t] = {}}
 
-    President.all.reverse.each do |president|
+    President.all.to_a.reverse.each do |president|
       facets = PresidentialDocumentsFacet.search(
         QueryConditions::PresidentialDocumentConditions.all_presidential_documents_for(
           president, []
