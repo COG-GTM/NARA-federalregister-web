@@ -3,7 +3,7 @@ class EmailHighlight
 
   attr_accessor :weight
 
-  HIGHLIGHTS = YAML::load_file(Rails.root.join('data', 'email_highlights.yml'))['highlights']
+  HIGHLIGHTS = YAML.load_file(Rails.root.join('data', 'email_highlights.yml'), aliases: true)['highlights']
 
   def self.calculate_weight_hash(exclude = [])
     highlights = rotatable_highlights

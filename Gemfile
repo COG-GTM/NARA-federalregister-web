@@ -117,9 +117,7 @@ gem 'nokogiri'
 gem "non-digest-assets"
 
 # Single sign on
-gem 'omniauth_openid_connect',
-  git: 'https://github.com/criticaljuncture/omniauth-openid-connect',
-  branch: 'master'
+gem 'omniauth_openid_connect', '~> 0.8.2'
 
 # pick item(s) from collection by it's weight/probability
 gem "pickup", "0.0.8"

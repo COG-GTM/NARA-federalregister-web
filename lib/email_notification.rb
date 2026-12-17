@@ -1,7 +1,7 @@
 class EmailNotification
   class EmailNotificationError < StandardError; end
 
-  NOTIFICATIONS = YAML::load_file(Rails.root.join('data', 'email_notifications.yml'))['notifications']
+  NOTIFICATIONS = YAML.load_file(Rails.root.join('data', 'email_notifications.yml'), aliases: true)['notifications']
 
   def self.notifications
     @notifications ||= NOTIFICATIONS.map do |n|

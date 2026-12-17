@@ -17,7 +17,7 @@ class TableXmlExtractor
   end
 
   def perform
-    if File.exists? document_xml_enhanced_path("full_text")
+    if File.exist? document_xml_enhanced_path("full_text")
       file = File.open(document_xml_enhanced_path("full_text"))
       document = Nokogiri::XML(file)
 
